@@ -569,9 +569,6 @@ button.power-toggle:before,button.power-toggle:after{display:none!important}
 #empty small{color:#bea77c}
 @keyframes dropPromptPulse{0%,100%{opacity:.68;transform:scale(1);text-shadow:0 1px 3px #000,0 0 4px #b9823c44}50%{opacity:1;transform:scale(1.055);text-shadow:0 1px 3px #000,0 0 14px #f0bc63cc}}
 @media (prefers-reduced-motion:reduce){#empty,#empty:before{animation:none}}
-@media (max-width:760px),(pointer:coarse) and (max-width:1100px){.top>.power-toggle{display:none!important}}
-
-
 /* Animated steam anchored to the mug in the studio background image. */
 .studio-smoke-anchor{position:fixed;left:50%;top:50%;width:max(100vw,177.68vh);height:max(100vh,56.28vw);transform:translate(-50%,-50%);z-index:0;overflow:hidden;pointer-events:none}
 .studio-steam{position:absolute;left:8%;top:48%;width:7.5%;height:14%;overflow:visible;mix-blend-mode:screen;opacity:.55;transform:translate(-20px,10px)}
