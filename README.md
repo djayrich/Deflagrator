@@ -1,4 +1,4 @@
-# JOE MACHINE · Web V1.27
+# DEFLAGRATOR · Web V1.27
 
 Analog Mastering · Est. 1977
 
