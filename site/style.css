@@ -594,22 +594,22 @@ button.power-toggle:before,button.power-toggle:after{display:none!important}
 
 
 /* One-time welcome card for mobile car-speaker listening. */
-.first-run-tip{position:fixed;left:50%;bottom:62px;z-index:2002;width:min(420px,calc(100vw - 28px));padding:16px 42px 15px 18px;border:0;border-radius:9px;background:linear-gradient(145deg,rgba(178,61,12,.84),rgba(71,20,7,.86));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 34px #000c,0 0 24px rgba(255,98,22,.2),inset 0 1px 2px rgba(255,183,94,.48);color:#f5d8bb;transform:translateX(-50%);animation:carTipEnter .5s cubic-bezier(.2,.8,.2,1) both}
+.first-run-tip{position:fixed;left:50%;bottom:62px;z-index:2002;width:min(500px,calc(100vw - 28px));padding:16px 42px 15px 18px;border:0;border-radius:9px;background:linear-gradient(145deg,rgba(178,61,12,.84),rgba(71,20,7,.86));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 34px #000c,0 0 24px rgba(255,98,22,.2),inset 0 1px 2px rgba(255,183,94,.48);color:#f5d8bb;transform:translateX(-50%);animation:carTipEnter .5s cubic-bezier(.2,.8,.2,1) both}
 .first-run-tip[hidden]{display:none!important}
-.first-run-tip>small{font:bold 9px Arial,sans-serif;letter-spacing:1.6px;color:#ffc176}
-.first-run-tip h2{margin:5px 0 6px;text-align:left;color:#fff0ce;font:bold 16px Georgia,serif;letter-spacing:1px}
-.first-run-tip p{margin:0;color:#f1d8bc;font:13px/1.45 Arial,sans-serif}
-.first-run-tip .tip-dismiss{display:block;position:relative;top:auto;right:auto;min-width:96px;margin:12px auto 0;padding:7px 16px;border:1px solid #e5954c;border-radius:5px;background:linear-gradient(180deg,#b05a20,#783b18 58%,#47210f);color:#fff0cf;font:bold 10px Arial,sans-serif;letter-spacing:1.2px;line-height:1.2;box-shadow:inset 0 1px #fff5,0 2px 3px #000b}
+.first-run-tip>small{font:bold 10px Arial,sans-serif;letter-spacing:1.6px;color:#ffc176}
+.first-run-tip h2{margin:5px 0 6px;text-align:left;color:#fff0ce;font:bold 18px Georgia,serif;letter-spacing:1px}
+.first-run-tip p{margin:0;color:#f1d8bc;font:14px/1.5 Arial,sans-serif}
+.first-run-tip .tip-dismiss{display:block;position:relative;top:auto;right:auto;min-width:112px;margin:14px auto 0;padding:8px 18px;border:1px solid #e5954c;border-radius:5px;background:linear-gradient(180deg,#b05a20,#783b18 58%,#47210f);color:#fff0cf;font:bold 10px Arial,sans-serif;letter-spacing:1.2px;line-height:1.2;box-shadow:inset 0 1px #fff5,0 2px 3px #000b}
 @keyframes carTipEnter{from{opacity:0;transform:translate(-50%,28px)}to{opacity:1;transform:translate(-50%,0)}}
 @media (max-width:760px),(pointer:coarse) and (max-width:1100px){.first-run-tip{bottom:max(54px,calc(env(safe-area-inset-bottom) + 40px));padding:15px 40px 14px 15px}}
 @media (prefers-reduced-motion:reduce){.first-run-tip{animation:none}}
 
 /* Centered first-run car tip. */
-.first-run-tip{text-align:center;padding:24px 18px 15px}
+.first-run-tip{text-align:center;padding:28px 24px 20px}
 .first-run-tip>small{display:block}
 .first-run-tip h2{text-align:center}
-.tip-car{display:block;width:min(260px,78%);height:138px;object-fit:contain;object-position:center bottom;margin:0 auto 7px;filter:sepia(.3) saturate(1.2) drop-shadow(0 4px 5px #000b)}
-@media (max-width:760px),(pointer:coarse) and (max-width:1100px){.first-run-tip{padding:21px 15px 14px}}
+.tip-car{display:block;width:min(290px,80%);height:154px;object-fit:contain;object-position:center bottom;margin:0 auto 7px;filter:sepia(.3) saturate(1.2) drop-shadow(0 4px 5px #000b)}
+@media (max-width:760px),(pointer:coarse) and (max-width:1100px){.first-run-tip{padding:23px 18px 18px}}
 
 .brand-logo-trigger{display:flex;width:100%;height:100%;align-items:center;justify-content:center;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:pointer}
 .brand-logo-trigger:hover:not(:disabled),.brand-logo-trigger:active{filter:none;transform:none}
