@@ -1,0 +1,14 @@
+{
+  "name": "deflagrator",
+  "version": "1.33.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/build.mjs",
+    "preview": "vite preview --outDir ../dist --host 127.0.0.1 --port 4173"
+  },
+  "devDependencies": {
+    "vite": "5.4.21"
+  }
+}
