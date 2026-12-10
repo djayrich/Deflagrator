@@ -605,11 +605,11 @@ button.power-toggle:before,button.power-toggle:after{display:none!important}
 @media (prefers-reduced-motion:reduce){.first-run-tip{animation:none}}
 
 /* Centered first-run car tip. */
-.first-run-tip{text-align:center;padding:28px 24px 20px}
+.first-run-tip{text-align:center;padding:20px 24px 20px}
 .first-run-tip>small{display:block}
 .first-run-tip h2{text-align:center}
-.tip-car{display:block;width:min(290px,80%);height:154px;object-fit:contain;object-position:center bottom;margin:0 auto 7px;filter:sepia(.3) saturate(1.2) drop-shadow(0 4px 5px #000b)}
-@media (max-width:760px),(pointer:coarse) and (max-width:1100px){.first-run-tip{padding:23px 18px 18px}}
+.tip-car{display:block;width:min(290px,80%);height:154px;object-fit:contain;object-position:center bottom;margin:0 auto 7px;transform:translateY(-10px);filter:sepia(.3) saturate(1.2) drop-shadow(0 4px 5px #000b)}
+@media (max-width:760px),(pointer:coarse) and (max-width:1100px){.first-run-tip{padding:16px 18px 18px}}
 
 .brand-logo-trigger{display:flex;width:100%;height:100%;align-items:center;justify-content:center;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:pointer}
 .brand-logo-trigger:hover:not(:disabled),.brand-logo-trigger:active{filter:none;transform:none}
