@@ -603,3 +603,10 @@ button.power-toggle:before,button.power-toggle:after{display:none!important}
 @keyframes carTipEnter{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 @media (max-width:760px),(pointer:coarse) and (max-width:1100px){.first-run-tip{bottom:max(14px,env(safe-area-inset-bottom));padding:15px 40px 14px 15px}}
 @media (prefers-reduced-motion:reduce){.first-run-tip{animation:none}}
+
+/* Centered first-run car tip. */
+.first-run-tip{text-align:center;padding:16px 18px 15px}
+.first-run-tip>small{display:block}
+.first-run-tip h2{text-align:center}
+.tip-car{display:block;width:min(190px,62%);height:auto;margin:0 auto 5px;filter:drop-shadow(0 3px 4px #000b)}
+@media (max-width:760px),(pointer:coarse) and (max-width:1100px){.first-run-tip{padding:15px 15px 14px}}
