@@ -621,3 +621,7 @@ button.power-toggle:before,button.power-toggle:after{display:none!important}
 .coffee-mug-trigger:focus-visible{outline:2px solid #ffc176;outline-offset:3px}
 
 .transport #minuscule-speakers{min-width:118px;padding:7px 8px;font-size:9px;letter-spacing:.35px}
+
+.studio-steam{transition:opacity .35s ease}
+.coffee-mug-trigger:hover + .studio-steam,.coffee-mug-trigger:focus-visible + .studio-steam{opacity:0}
+@media (prefers-reduced-motion:reduce){.studio-steam{transition:none}}
