@@ -1,0 +1,15 @@
+# DEFLAGRATOR
+
+> Free, browser-based analog mastering for the digital age. Audio is processed locally on the user's device.
+
+## What it does
+
+DEFLAGRATOR is a free browser application for shaping and auditioning stereo mixes with a vintage-inspired mastering console. It supports A/B mix and master comparison, 12-band analog EQ, mastering adjustments, and stereo master export. Audio processing is local; no backend, account, or API keys are required.
+
+## Cost and support
+
+The application is free to use. If it adds to your audio art presentation, you can optionally [buy the creator a coffee via PayPal](https://www.paypal.com/paypalme/gradientboy). This is voluntary support.
+
+## Primary page
+
+- [DEFLAGRATOR](https://deflagrator.com/): open the mastering application
