@@ -433,12 +433,13 @@ body {position:relative;min-width:1076px;min-height:1111px;height:100vh;overflow
   .ruler {padding-left:72px;font-size:9px;}
   .empty {left:70px;right:6px;font-size:16px;letter-spacing:.8px;}
   .empty small {font-size:10px;}
-  .transport {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex:none;}
+  .transport {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;flex:none;}
   .transport .split {display:none;}
   .transport button {min-width:0;min-height:44px;padding:8px;font-size:16px;}
   #clock {grid-column:1/3;margin:0;font-size:12px;text-align:center;}
-  .transport #minuscule-speakers {padding:5px 2px;font-size:8px;line-height:1.05;letter-spacing:0;white-space:normal;}
-  .transport .volume {display:flex!important;grid-column:3/6;width:100%;min-height:44px;}
+  .transport .reference-label {font-size:7px;letter-spacing:.5px;line-height:1.1;white-space:normal;text-align:center;}
+  .transport #minuscule-speakers,.transport #car-mode {min-width:0;padding:5px 2px;font-size:8px;line-height:1.05;letter-spacing:0;white-space:normal;}
+  .transport .volume {display:flex!important;grid-column:3/8;width:100%;min-height:44px;}
   #volume {flex:1;min-width:0;width:100%;height:44px!important;}
   .meters {flex-direction:row;gap:8px;}
   .meter {flex:1 1 0;min-width:0;}
@@ -618,6 +619,8 @@ button.power-toggle:before,button.power-toggle:after{display:none!important}
 .coffee-mug-trigger:focus-visible{outline:2px solid #ffc176;outline-offset:3px}
 
 .transport #minuscule-speakers{min-width:118px;align-self:stretch;padding:7px 8px;font-size:9px;letter-spacing:.35px}
+.transport .reference-label{align-self:center;color:#c5a77a;font-size:8px;font-weight:bold;letter-spacing:1px;white-space:nowrap}
+.transport #car-mode{min-width:70px;align-self:stretch;padding:7px 8px;font-size:9px;letter-spacing:.5px}
 
 .studio-steam{transition:opacity .45s ease,transform .45s ease}
 .coffee-mug-trigger:hover + .studio-steam,.coffee-mug-trigger:focus-visible + .studio-steam{opacity:0;transform:translate(-20px,26px)}
@@ -626,3 +629,11 @@ button.power-toggle:before,button.power-toggle:after{display:none!important}
 .monitor-cones{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 
 .lower .notes textarea{padding-left:12px}
+
+.remove-mix{flex:0 0 auto;padding:6px 9px;border-color:#80503b;background:linear-gradient(180deg,#513027,#241713 55%,#332019);color:#f0c0a3;font-size:9px;letter-spacing:.5px}
+
+/* Move the studio artwork itself with bass in car reference mode. */
+body{background-color:#160e08!important;background-image:none!important;background-position:calc(50% + var(--car-shake-x,0px)) calc(50% + var(--car-shake-y,0px))!important}
+.studio-smoke-anchor{background:url(studio-paypal-integrated.png) center center / cover no-repeat;transform:translate(-50%,-50%) translate3d(var(--car-shake-x,0px),var(--car-shake-y,0px),0);will-change:transform}
+@media (max-width:760px),(pointer:coarse) and (max-width:1100px){body{background-image:url(studio-paypal-integrated.png)!important}.studio-smoke-anchor{background:none}}
+@media (max-width:760px),(pointer:coarse) and (max-width:1100px){.transport #minuscule-speakers,.transport #car-mode,.transport .reference-label{display:none!important}}
