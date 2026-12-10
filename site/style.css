@@ -594,13 +594,13 @@ button.power-toggle:before,button.power-toggle:after{display:none!important}
 
 
 /* One-time welcome card for mobile car-speaker listening. */
-.first-run-tip{position:fixed;left:50%;bottom:22px;z-index:2002;width:min(420px,calc(100vw - 28px));padding:16px 42px 15px 18px;border:1px solid #b98a4f;border-radius:9px;background:linear-gradient(145deg,#382717f5,#100b08f7),url(black.jpg);box-shadow:0 10px 34px #000c,inset 0 0 0 2px #1c120b,inset 0 1px 2px #f4cd8a66;color:#edcf9f;transform:translateX(-50%);animation:carTipEnter .35s ease-out both}
+.first-run-tip{position:fixed;left:50%;bottom:22px;z-index:2002;width:min(420px,calc(100vw - 28px));padding:16px 42px 15px 18px;border:1px solid #b98a4f;border-radius:9px;background:linear-gradient(145deg,rgba(56,39,23,.82),rgba(16,11,8,.78));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 34px #000c,inset 0 0 0 2px #1c120b,inset 0 1px 2px #f4cd8a66;color:#edcf9f;transform:translateX(-50%);animation:carTipEnter .5s cubic-bezier(.2,.8,.2,1) both}
 .first-run-tip[hidden]{display:none!important}
 .first-run-tip>small{font:bold 9px Arial,sans-serif;letter-spacing:1.6px;color:#c39b65}
 .first-run-tip h2{margin:5px 0 6px;text-align:left;color:#ffe0a6;font:bold 16px Georgia,serif;letter-spacing:1px}
 .first-run-tip p{margin:0;color:#d9c29d;font:13px/1.45 Arial,sans-serif}
 .first-run-tip .tip-dismiss{position:absolute;top:7px;right:8px;width:28px;height:28px;padding:0;border:1px solid #80613d;border-radius:50%;background:linear-gradient(#604729,#24180e);color:#e8c68b;font-size:18px;line-height:24px;box-shadow:inset 0 1px #fff3,0 1px 3px #000a}
-@keyframes carTipEnter{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes carTipEnter{from{opacity:0;transform:translate(-50%,28px)}to{opacity:1;transform:translate(-50%,0)}}
 @media (max-width:760px),(pointer:coarse) and (max-width:1100px){.first-run-tip{bottom:max(14px,env(safe-area-inset-bottom));padding:15px 40px 14px 15px}}
 @media (prefers-reduced-motion:reduce){.first-run-tip{animation:none}}
 
