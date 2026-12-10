@@ -614,3 +614,20 @@ button.power-toggle:before,button.power-toggle:after{display:none!important}
 .brand-logo-trigger{display:flex;width:100%;height:100%;align-items:center;justify-content:center;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:pointer}
 .brand-logo-trigger:hover:not(:disabled),.brand-logo-trigger:active{filter:none;transform:none}
 .brand-logo-trigger:focus-visible{outline:2px solid #e8c68b;outline-offset:3px}
+
+/* Clickable studio mug and PayPal coffee prompt. */
+.coffee-mug-trigger{position:absolute;left:5.7%;top:61.5%;z-index:3;width:7.4%;height:11%;padding:0;border:0;border-radius:18%;background:transparent;box-shadow:none;cursor:pointer;pointer-events:auto}
+.coffee-mug-trigger:hover:not(:disabled){filter:none;background:radial-gradient(ellipse,rgba(255,154,54,.15),transparent 72%);box-shadow:0 0 28px rgba(255,128,40,.22)}
+.coffee-mug-trigger:focus-visible{outline:2px solid #ffc176;outline-offset:3px}
+.coffee-prompt{position:fixed;inset:0;z-index:4000;display:grid;place-items:center;padding:20px;background:rgba(8,5,3,.68);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.coffee-prompt[hidden]{display:none!important}
+.coffee-prompt-card{position:relative;width:min(420px,calc(100vw - 32px));padding:28px 28px 26px;border-radius:11px;background:linear-gradient(145deg,rgba(146,65,21,.97),rgba(40,19,10,.98));box-shadow:0 18px 55px #000d,0 0 28px rgba(248,117,47,.25),inset 0 1px 2px rgba(255,210,148,.55);color:#ffe1bd;text-align:center}
+.coffee-prompt-card>small{font:bold 10px Arial,sans-serif;letter-spacing:1.8px;color:#ffc176}
+.coffee-prompt-card h2{margin:8px 0 10px;color:#fff0ce;font:bold 24px Georgia,serif;letter-spacing:.3px}
+.coffee-prompt-card p{margin:0;color:#f1d8bc;font:14px/1.5 Arial,sans-serif}
+.coffee-prompt-card .coffee-handle{margin:15px 0;color:#ffd9a8;font-size:13px;letter-spacing:.6px}
+.coffee-handle strong{color:#fff0ce}
+.coffee-prompt-card .coffee-close{position:absolute;top:10px;right:10px;width:30px;height:30px;padding:0;border:1px solid #e5954c;border-radius:50%;background:linear-gradient(#8c4a24,#3c1f11);color:#ffe0b6;font-size:19px;line-height:26px}
+.coffee-paypal{display:inline-block;margin-top:3px;padding:10px 18px;border:1px solid #ffbd68;border-radius:5px;background:linear-gradient(#e79136,#a94c19 62%,#6b2b13);box-shadow:inset 0 1px #fff7,0 3px 7px #0009;color:#fff0ce;font:bold 11px Arial,sans-serif;letter-spacing:1px;text-decoration:none}
+.coffee-paypal:hover{filter:brightness(1.12)}
+.coffee-paypal:focus-visible,.coffee-close:focus-visible{outline:2px solid #ffe0a6;outline-offset:3px}
