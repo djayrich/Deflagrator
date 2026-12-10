@@ -642,3 +642,16 @@ body{background-color:#160e08!important;background-image:none!important;backgrou
 .support-note strong{color:#ffd58e;letter-spacing:.7px}
 .support-note a{color:#ffcb72;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 @media (max-width:760px),(pointer:coarse) and (max-width:1100px){.support-note{flex:0 0 100%;order:3;padding:2px 6px}}
+.support-note a{display:inline-block;padding:4px 10px;border:1px solid #5b2c0c;border-radius:4px;background:linear-gradient(#fff0b0,#d98c2f);color:#251307;font-weight:800;letter-spacing:.35px;text-decoration:none;text-shadow:0 1px #fff5;box-shadow:inset 0 1px 0 #fff8,0 1px 3px #0008}
+.support-note a:hover,.support-note a:focus-visible{background:linear-gradient(#fff7d4,#f2a83f);outline:2px solid #fff0c1;outline-offset:2px}
+.support-note a{display:inline-flex;align-items:center;justify-content:center;gap:6px;vertical-align:middle}
+.support-note .paypal-mark{display:block;width:17px;height:17px;flex:none}
+.support-note strong{font-size:14px;vertical-align:middle}
+.support-note strong{color:#3a1c0b;animation:support-pulse 3.2s ease-in-out infinite}
+@keyframes support-pulse{0%,100%{opacity:.72;text-shadow:0 0 0 transparent}50%{opacity:1;text-shadow:0 0 5px #ffe0a688}}
+@media (prefers-reduced-motion:reduce){.support-note strong{animation:none;opacity:1}}
+.support-note a{margin-left:12px}
+.support-note .support-or{margin:0 12px;color:#542b12;font-size:11px;font-weight:800;letter-spacing:.6px;vertical-align:middle}
+.support-note .support-email{margin-left:0}
+.mastered-counter{font-size:clamp(8px,.72em,12px);letter-spacing:.35px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mastered-counter{font-size:inherit}
