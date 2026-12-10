@@ -573,7 +573,7 @@ button.power-toggle:before,button.power-toggle:after{display:none!important}
 
 /* Animated steam anchored to the mug in the studio background image. */
 .studio-smoke-anchor{position:fixed;left:50%;top:50%;width:max(100vw,177.68vh);height:max(100vh,56.28vw);transform:translate(-50%,-50%);z-index:0;overflow:hidden;pointer-events:none}
-.studio-steam{position:absolute;left:8%;top:48%;width:7.5%;height:14%;overflow:visible;mix-blend-mode:screen;transform:translate(-20px,0)}
+.studio-steam{position:absolute;left:8%;top:48%;width:7.5%;height:14%;overflow:visible;mix-blend-mode:screen;transform:translate(-20px,10px)}
 .steam-wisp{fill:none;stroke:#e6c687;stroke-linecap:round;stroke-linejoin:round;filter:blur(6px);transform-box:fill-box;transform-origin:50% 100%}
 .steam-wisp-a{stroke-width:17;opacity:.48;animation:steamDriftA 4.4s ease-in-out infinite}
 .steam-wisp-b{stroke-width:13;opacity:.34;animation:steamDriftB 5.2s ease-in-out -1.8s infinite}
