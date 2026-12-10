@@ -610,3 +610,7 @@ button.power-toggle:before,button.power-toggle:after{display:none!important}
 .first-run-tip h2{text-align:center}
 .tip-car{display:block;width:min(190px,62%);height:auto;margin:0 auto 5px;filter:drop-shadow(0 3px 4px #000b)}
 @media (max-width:760px),(pointer:coarse) and (max-width:1100px){.first-run-tip{padding:15px 15px 14px}}
+
+.brand-logo-trigger{display:flex;width:100%;height:100%;align-items:center;justify-content:center;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:pointer}
+.brand-logo-trigger:hover:not(:disabled),.brand-logo-trigger:active{filter:none;transform:none}
+.brand-logo-trigger:focus-visible{outline:2px solid #e8c68b;outline-offset:3px}
