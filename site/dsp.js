@@ -19,7 +19,7 @@ function peak(ch){let p=0;for(let c=0;c<ch.length;c++){let a=ch[c],n=a.length;fo
 function analyze(ch,sr){let energy=0,lo=0,hi=0,xy=0,xx=0,yy=0;const n=ch[0].length;let low=0,high=0,lc=1-Math.exp(-2*Math.PI*180/sr),hc=1-Math.exp(-2*Math.PI*4500/sr);for(let i=0;i<n;i++){let l=ch[0][i],r=ch[1]?ch[1][i]:l,m=(l+r)/2;low+=lc*(m-low);high+=hc*(m-high);energy+=(l*l+r*r)/2;lo+=low*low;hi+=(m-high)**2;xy+=l*r;xx+=l*l;yy+=r*r;}let p=peak(ch), rms=Math.sqrt(energy/n);return {lufs:loudness(ch,sr),peak:db(p),crest:db(p)-db(rms),lowRatio:lo/(energy+1e-20),highRatio:hi/(energy+1e-20),corr:xy/Math.sqrt(xx*yy+1e-20)};}
 function autoSettings(m){return {warmth:m.lowRatio>.48?3:4.5,depth:m.corr<.15?0.5:2,glue:m.crest<9?1:3,presence:m.highRatio>.10?4:5,air:m.highRatio>.12?3.5:5,output:5};}
 // Retain the existing 0.35 dB safety margin for the estimated intersample ceiling.
-function deliveryTarget(options){return options.mode==='cd'?-12:options.mode==='vinyl'?null:-14;}
+function deliveryTarget(options){return options.mode==='broadcast'?-23:options.mode==='podcast'?-16:options.mode==='cd'?-12:options.mode==='vinyl'?null:-14;}
 function limiterTarget(options){const v=options.ceiling;return Number.isFinite(v)?clamp(v,-12,-.1):-1;}
 function vinylSafety(sr,nc){let side=filt(biquad('highpass',120,.707,0,sr)),filters=Array.from({length:nc},()=>[filt(biquad('highpass',25,.707,0,sr)),filt(biquad('high',6500,.707,-1,sr))]);return v=>{for(let c=0;c<nc;c++)for(let f of filters[c])v[c]=f(v[c]);if(nc===2){let m=(v[0]+v[1])*.5,d=side((v[0]-v[1])*.5);v[0]=m+d;v[1]=m-d;}return v;};}
 // Musical controls: calibrated against source level, with stronger independent chip ranges.
@@ -60,8 +60,9 @@ const eqFrequencies=[31.5,56,100,180,315,560,1000,1800,3150,5600,10000,18000];
 function artisticKernel(sr,nc,k,options){
  const vinyl=options.mode==='vinyl',art=artisticSettings(k,options,sr,nc),{coeff,drive,amb,wide,ratio,threshold,maxGR,transient,bias,glueAmount,centerBass,dynamic}=art;
  let blend=clamp(options.amount/100,0,1);const sharedRoom=rehearsalRoom(sr,nc,Number(options.room)||0);
- const eqCoefficients=eqFrequencies.map((f,i)=>{const v=clamp(Number((options.eq||[])[i])||0,-12,12);return Math.abs(v)>.001&&f<sr*.45?biquad('peak',f,1.7,v,sr):null;}).filter(Boolean);
- let eqFilters=Array.from({length:nc},()=>eqCoefficients.map(filt));
+ const eqCoefficients=eqFrequencies.map((f,i)=>f<sr*.45?biquad('peak',f,1.7,clamp(Number((options.eq||[])[i])||0,-12,12),sr):[1,0,0,0,0]);
+ const eqFilters=Array.from({length:nc},()=>eqCoefficients.map(filt));
+ function setEQ(gains){for(let i=0;i<eqFrequencies.length;i++){let f=eqFrequencies[i],next=f<sr*.45?biquad('peak',f,1.7,clamp(Number(gains?.[i])||0,-12,12),sr):[1,0,0,0,0],current=eqCoefficients[i];for(let j=0;j<5;j++)current[j]=next[j];}}
  let filters=Array.from({length:nc},()=>coeff.map(filt)),dc=Array.from({length:nc},()=>filt(biquad('highpass',8,.707,0,sr)));
  // Independent, stereo-linked dynamic EQ: only allocate and run enabled stages.
  const bassSide=centerBass?filt(biquad('highpass',135,.707,0,sr)):null;
@@ -70,7 +71,7 @@ function artisticKernel(sr,nc,k,options){
  let env=0,fast=0,gr=0,cg=1,cgGoal=1,phase=0;const step=16,attack=Math.exp(-1/(sr*(.032-.027*glueAmount))),release=Math.exp(-1/(sr*(.16-.09*glueAmount))),det=Math.exp(-1/(sr*(.018-.014*glueAmount))),fastDet=Math.exp(-1/(sr*.0015)),smoothing=1-Math.exp(-1/(sr*.004)),attackBlock=Math.pow(attack,step),releaseBlock=Math.pow(release,step);
  const offset=Math.tanh(bias),satScale=1/(drive*(1-offset*offset));
  const delays=Array.from({length:nc},(_,c)=>[.019+c*.007,.043+c*.009,.071-c*.012].map(t=>Math.max(1,Math.round(sr*t))));const len=Math.max(...[].concat(...delays))+1,room=Array.from({length:nc},()=>new Float32Array(len)),lp=new Float64Array(nc),vals=new Float64Array(nc),rc=1-Math.exp(-2*Math.PI*3900/sr);let di=0;const safe=vinyl?vinylSafety(sr,nc):null;
- return function process(input,output,start=0,end=output[0].length){for(let i=start;i<end;i++){
+ const process=function(input,output,start=0,end=output[0].length){for(let i=start;i<end;i++){
  let m=0;for(let c=0;c<nc;c++){let x=input[c][i],fs=filters[c];for(let j=0;j<fs.length;j++)x=fs[j](x);vals[c]=x;m=Math.max(m,Math.abs(x));}
  let power=m*m;env=det*env+(1-det)*power;if(transient)fast=fastDet*fast+(1-fastDet)*power;
  if(phase===0){let e=10*Math.log10(Math.max(1e-24,env)),desired=Math.min(maxGR,Math.max(0,e-threshold)*(1-1/ratio)),time=desired>gr?attackBlock:releaseBlock;gr=desired+(gr-desired)*time;let punch=transient?transient*clamp(10*Math.log10(Math.max(1e-24,fast))-e,0,10)/10:0;cgGoal=gain(-gr+punch);}
@@ -80,7 +81,7 @@ function artisticKernel(sr,nc,k,options){
  for(let c=0;c<nc;c++){let y=dc[c]((Math.tanh(vals[c]*cg*drive+bias)-offset)*satScale);if(amb>0){let d=delays[c],line=room[c],a=di-d[0],b=di-d[1],z=di-d[2];if(a<0)a+=len;if(b<0)b+=len;if(z<0)z+=len;let reflection=.51*line[a]+.31*line[b]+.18*line[z];lp[c]+=rc*(reflection-lp[c]);line[di]=y+lp[c]*Math.min(.33,amb*.7);y=y*(1-amb*.20)+amb*lp[c];}vals[c]=y;}
  if(++di===len)di=0;if(wide||bassSide){let m=(vals[0]+vals[1])/2,s=(vals[0]-vals[1])/2*(1+wide);if(bassSide)s=bassSide(s);vals[0]=m+s;vals[1]=m-s;}
  for(let c=0;c<nc;c++){vals[c]=input[c][i]+blend*(vals[c]-input[c][i]);}if(sharedRoom)sharedRoom(vals);for(let c=0;c<nc;c++){let y=vals[c];for(let f of eqFilters[c])y=f(y);vals[c]=y;}if(safe)safe(vals);for(let c=0;c<nc;c++)output[c][i]=vals[c];
- }};
+ }};process.setEQ=setEQ;return process;
 }
 const yieldUI=()=>new Promise(r=>setTimeout(r,0));
 async function render(src,sr,k,options,progress=()=>{}){let n=src[0].length,nc=src.length,ch=src.map(()=>new Float32Array(n));const vinyl=options.mode==='vinyl',manual=Number.isFinite(options.manualGainDb),process=artisticKernel(sr,nc,k,options);
@@ -105,6 +106,6 @@ function parseWav(buf){let v=new DataView(buf),s=(p,n)=>String.fromCharCode(...n
 function createPreview(sr,nc,k,options,referenceLufs){
  const vinyl=options.mode==='vinyl',processArt=artisticKernel(sr,nc,k,options);let target=deliveryTarget(options),global=gain(clamp(Number.isFinite(referenceLufs)?target-referenceLufs+(options.mode==='cd'&&nc===1?-3.0103:0):0,-90,36)),ceiling=gain(limiterTarget(options)-.35),lg=1;if(vinyl){global=gain(Math.min(0,limiterTarget(options)-.35-(Number.isFinite(options.referencePeak)?options.referencePeak:0)-3));target=Number.isFinite(referenceLufs)?referenceLufs+db(global):-18;}
  if(Number.isFinite(options.manualGainDb)){global=gain(clamp(options.manualGainDb,-90,36));if(vinyl)global=Math.min(global,gain(limiterTarget(options)-.35-(Number.isFinite(options.referencePeak)?options.referencePeak:0)-3));}if(Number.isFinite(options.previewGainDb))global=gain(options.previewGainDb);let globalGoal=global,gainSmooth=1-Math.exp(-1/(sr*.035));
- return {target,lastPreLimitPeak:0,setOutputGainDb(v){if(Number.isFinite(v))globalGoal=gain(v);},process(input,output){processArt(input,output);let n=output[0].length;this.lastPreLimitPeak=0;for(let i=0;i<n;i++){global+=gainSmooth*(globalGoal-global);let p=0;for(let c=0;c<nc;c++){let x=output[c][i]*global;output[c][i]=x;p=Math.max(p,Math.abs(x));}this.lastPreLimitPeak=Math.max(this.lastPreLimitPeak,p);if(vinyl)continue;let goal=Math.min(1,ceiling/Math.max(1e-12,p));lg=goal<lg?goal:lg+.0003*(goal-lg);for(let c=0;c<nc;c++)output[c][i]*=lg;}}};}
+ return {target,lastPreLimitPeak:0,setOutputGainDb(v){if(Number.isFinite(v))globalGoal=gain(v);},setEQ(gains){processArt.setEQ(gains);},process(input,output){processArt(input,output);let n=output[0].length;this.lastPreLimitPeak=0;for(let i=0;i<n;i++){global+=gainSmooth*(globalGoal-global);let p=0;for(let c=0;c<nc;c++){let x=output[c][i]*global;output[c][i]=x;p=Math.max(p,Math.abs(x));}this.lastPreLimitPeak=Math.max(this.lastPreLimitPeak,p);if(vinyl)continue;let goal=Math.min(1,ceiling/Math.max(1e-12,p));lg=goal<lg?goal:lg+.0003*(goal-lg);for(let c=0;c<nc;c++)output[c][i]*=lg;}}};}
 async function cdAudio(ch,sr,ceiling){let out=ch;if(sr!==44100){const O=root.OfflineAudioContext||root.webkitOfflineAudioContext;if(!O)throw Error('CD sample-rate conversion unavailable');let ac=new O(ch.length,Math.max(1,Math.round(ch[0].length*44100/sr)),44100),buf=ac.createBuffer(ch.length,ch[0].length,sr);ch.forEach((v,i)=>buf.copyToChannel(v,i));let node=ac.createBufferSource();node.buffer=buf;node.connect(ac.destination);node.start();let rendered=await ac.startRendering();out=Array.from({length:ch.length},(_,i)=>new Float32Array(rendered.getChannelData(i)));}if(out.length===1)out=[out[0],out[0]];let p=peak(out),limit=gain(ceiling-.35);if(p>limit){let g=limit/p;out=out.map(a=>Float32Array.from(a,x=>x*g));}return out;}
 root.JoeDSP={eqFrequencies,cdAudio,createPreview,analyze,autoSettings,render,wav,parseWav,db,gain,clamp,loudness,peak};})(typeof window==='undefined'?globalThis:window);
