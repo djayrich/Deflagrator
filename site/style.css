@@ -125,8 +125,6 @@ input[type=range]:focus-visible::-webkit-slider-thumb{outline:1px solid #ffe4a0;
 /* Artist notes actions, main approval button. */
 .note-actions{display:flex;justify-content:center;align-items:center;gap:12px}.note-actions button{min-width:76px}.note-actions #apply{color:#2c1609;background:linear-gradient(#ffe5a7,#e99c40 55%,#a65a17);border-color:#d49a58;box-shadow:inset 0 1px 1px #fff8,0 2px 3px #000b}.actions #export{font-size:14px;letter-spacing:.3px;padding:12px 20px;background:linear-gradient(#ffe8ac,#ffb746 55%,#a86119);border-color:#57321a;box-shadow:inset 0 0 0 2px #f7d58e,0 2px 5px #000a}.actions #export:disabled{opacity:.42}
 
-/* A short-lived visual approximation while the real master is recalculated. */
-.limit-wave.estimated:after{content:'PREVIEW';position:absolute;bottom:2px;left:6px;color:#c9a477;font:9px Arial;letter-spacing:1px;pointer-events:none;z-index:3;opacity:.85}
 
 /* Automatic delivery output is not a manual control. */
 .dial.auto-output{cursor:default;opacity:.82}.dial.auto-output:focus{outline:none}
@@ -146,6 +144,15 @@ input[type=range]:focus-visible::-webkit-slider-thumb{outline:1px solid #ffe4a0;
 #laneB.processing #waveB{animation:waveformProcessingPulse 1.25s ease-in-out infinite}
 @keyframes waveformProcessingPulse{0%,100%{opacity:.62}50%{opacity:.86}}
 @media (prefers-reduced-motion:reduce){#laneB.processing #waveB{animation:none;opacity:.72}}
+#laneB{position:relative}
+.limit-wave:before{content:'';position:absolute;z-index:0;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,rgba(255,154,45,.13),rgba(255,177,71,.34));pointer-events:none}
+#laneB.processing .limit-wave:before{width:var(--processing-progress,0%);transition:width .16s linear}
+#laneB.processing .limit-wave canvas{position:relative;z-index:1}
+#laneB.processing .limit-bar{z-index:2}
+.wave-processing-notice{position:absolute;z-index:6;top:50%;left:calc(50% + 57px);transform:translate(-50%,-50%);padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#fff;font:500 11px Arial,sans-serif;letter-spacing:1.35px;text-shadow:none;white-space:nowrap;pointer-events:none;animation:none}
+.wave-processing-notice[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.wave-processing-notice{animation:none}}
+@keyframes masterRevealGlow{from{filter:brightness(.88);box-shadow:0 0 7px #f4a53d55,inset 0 0 6px #f4a53d18}to{filter:brightness(1.2);box-shadow:0 0 18px #ffbd5dcc,inset 0 0 10px #f4a53d3d}}
 .track .lane-head{display:flex;flex:0 0 114px;align-items:center;gap:8px;min-width:0;padding:0 0 0 20px;box-sizing:border-box;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font-weight:400;text-align:left;white-space:nowrap;cursor:pointer;height:100%}
 .track .lane-head span{font-size:11px;width:86px;white-space:nowrap}.track .lane-head b{font-size:13px;flex-shrink:0}.track .lane-head:disabled{opacity:1;cursor:default}.track .lane-head:active:not(:disabled){transform:none}.track .lane-head:focus-visible{outline:1px solid #d5a35b;outline-offset:-2px}.track .lane-head:hover:not(:disabled){filter:brightness(1.13)}
 
@@ -173,7 +180,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{outline:1px solid #ffe4a0;
 .dial:before{content:'';position:absolute;left:50%;top:50%;width:70%;max-width:88px;height:88px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 34% 28%,#ffffff20 0,#ffffff06 16%,#2e2118 55%,#140f0c 74%,#0000 75%);box-shadow:inset 0 1px 0 #fff2,inset 0 -2px 5px #0009,0 2px 8px #0009;pointer-events:none}
 .dial img{width:69%;max-width:88px;filter:drop-shadow(0 2px 1px #ffd7a322) drop-shadow(3px 6px 6px #000b);image-rendering:auto}
 .indicator:after{width:5.5%;height:39%;background:linear-gradient(90deg,#a97d47,#fff7d0 48%,#dcbf92);border-radius:2px;box-shadow:0 0 1px #24170d,0 0 5px #fff3}
-.control output{font-size:11px}
+.control output{position:relative;top:-5px;font-size:11px}
 .eq-panel{padding:10px 24px 10px;overflow:hidden;background:linear-gradient(180deg,#2a190b55,#090604dd),url(black.jpg);border-color:#c28a4b;box-shadow:inset 0 0 0 3px #160d08,inset 0 1px 0 #f7c27d55,inset 0 -12px 20px #0006,0 2px 4px #000b}
 .eq-top{height:28px;display:flex;align-items:center;justify-content:center;position:relative}
 .eq-top h2{margin:0;letter-spacing:2.3px;font-size:13px;text-shadow:0 1px 1px #000}
@@ -657,3 +664,6 @@ body{background-color:#160e08!important;background-image:none!important;backgrou
 .support-note .support-email{margin-left:0}
 .mastered-counter{font-size:clamp(8px,.72em,12px);letter-spacing:.35px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mastered-counter{font-size:inherit}
+
+/* Drop the obsolete progress/message grid tracks so the empty footer cannot reserve a blank strip. */
+@media (min-width:761px){.rack{height:auto;min-height:0;grid-template-rows:86px 104px 284px 158px 202px 216px 65px}}
