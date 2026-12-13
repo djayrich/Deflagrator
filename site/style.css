@@ -376,7 +376,8 @@ input[type=range]:focus-visible::-webkit-slider-thumb{outline:1px solid #ffe4a0;
 .lower .metrics .statusline{display:none;}
 
 /* Footer and delivery spacing preview */
-#message{position:relative;top:-4px}
+#message{position:relative;top:0}
+#play{flex:0 0 38px;width:38px;padding-left:0;padding-right:0;text-align:center}
 .lower .metrics .delivery{margin-top:16px}
 
 /* Web edition: original fixed console, centered in a full-viewport studio. */
